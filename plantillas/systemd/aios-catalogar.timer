@@ -1,0 +1,9 @@
+[Unit]
+Description=AIOS: catalogo nocturno de red de seguridad
+
+[Timer]
+OnCalendar=*-*-* 03:30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

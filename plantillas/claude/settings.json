@@ -1,0 +1,31 @@
+{
+  "language": "español",
+  "autoMemoryEnabled": false,
+  "disableClaudeAiConnectors": true,
+  "disableRemoteControl": true,
+  "syncClaudeAiPlugins": false,
+  "syncClaudeAiSkills": false,
+  "env": {
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "CLAUDE_CODE_DISABLE_FEATURE_FLAGS": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+    "DISABLE_FEEDBACK_COMMAND": "1",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+  },
+  "permissions": {
+    "deny": ["Bash(python *)", "Bash(python3 *)", "Bash(pip *)", "Bash(pip3 *)", "Bash(uv *)", "Bash(uvx *)"]
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "{{AIOS}} hook inicio" } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "{{AIOS}} hook usuario" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "{{AIOS}} hook fin" } ] }
+    ]
+  }
+}

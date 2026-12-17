@@ -1,0 +1,79 @@
+# Configuración de AIOS. La genera `aios instalar`; se puede editar a mano sin problema.
+# Los proyectos se añaden con `aios alta <nombre> <ruta>` (o copiando el bloque de abajo).
+# Cada valor de aquí es el que usa AIOS si no se escribe: lo que está comentado usa su valor por defecto.
+
+[general]
+# Carpeta de datos: registro de conversación, cola de rotación y estado.
+datos = "{{DATOS}}"
+# Carpeta con las fichas de rol (`<rol>.md`).
+roles = "{{HOME}}/.config/aios/roles"
+# Carpeta raíz de las bóvedas; cada proyecto tiene una subcarpeta.
+boveda_raiz = "{{BOVEDA}}"
+# Autor y correo de los commits que AIOS hace en las bóvedas.
+correo_git = "aios@localhost"
+# Minutos de inactividad tras los que una sesión se considera caducada.
+inactividad_min = 30
+# Tokens de contexto a partir de los que la sesión se rota.
+max_contexto_tokens = 60000
+# Turnos recientes que se llevan al inicio de una sesión nueva.
+turnos_inicio = 6
+# Caracteres máximos de cada turno al reinyectarlo.
+max_chars_turno = 1500
+# Caracteres máximos del contexto de inicio (portal, tablero y turnos).
+max_chars_inicio = 12000
+# Caracteres máximos de la última respuesta que se guarda en el registro.
+max_chars_guardado = 6000
+# Qué hacer con un mensaje que llega a una sesión caducada: "bloquear", "avisar", "compactar" o "renovar".
+rotacion = "renovar"
+# CLI de Orca (`orca-ide`); por defecto, el primero que exista entre /usr/local/bin/orca-ide, /usr/local/bin/orca y ~/.local/bin/orca-ide.
+orca_cli = "{{ORCA_CLI}}"
+# Instrucción que acompaña a `/compact` al rotar con "compactar".
+instruccion_compactar = "Resume en 5 líneas como máximo solo el hilo en curso: qué se está haciendo y qué falta. Las decisiones y el contexto ya están en la bóveda y en el registro."
+# Texto que, si aparece en la respuesta del asistente, marca el tema como cerrado.
+marca_tema_cerrado = "[tema-cerrado]"
+# Segundos mínimos entre dos rotaciones de la misma sesión.
+espera_rotacion_seg = 120
+# Segundos sin cambios en la transcripción antes de renovar la sesión.
+quietud_seg = 3
+# Máximo de espera por esa quietud; pasado el tiempo, la renovación aborta sin matar nada.
+espera_quietud_max_seg = 120
+# Carpeta donde Claude guarda las transcripciones (`<carpeta>/<proyecto>/<sesión>.jsonl`).
+dir_transcripts = "{{HOME}}/.claude/projects"
+# CLI de Claude que usa el catalogador (`claude -p`). Sin valor: el primero que exista entre ~/.local/bin/claude, /usr/local/bin/claude y /usr/bin/claude.
+# claude_cli = "{{HOME}}/.local/bin/claude"
+# Modelo con el que el catalogador actualiza la bóveda.
+modelo_catalogador = "claude-haiku-5-5"
+# Nombre de la ficha de rol del catalogador: `<roles>/<ficha>.md`.
+ficha_catalogador = "catalogador"
+# Diseño de la bóveda que se añade al sistema del catalogador. Sin valor: `<boveda_raiz>/_comun/DISENO.md`.
+# diseno_boveda = "{{BOVEDA}}/_comun/DISENO.md"
+# Máximo de caracteres de registro nuevo por pasada del catalogador.
+max_chars_tramo = 40000
+# Minutos máximos por pasada del catalogador; pasado ese tiempo se mata.
+timeout_catalogador_min = 15
+# Si es true, `aios rotar --modo renovar --proyecto <p>` cataloga <p> tras renovar.
+catalogar_al_renovar = true
+# Base SQLite del estado de las tareas. Sin valor: <datos>/estado.db.
+# estado_db = "{{DATOS}}/estado.db"
+# Cuántas tareas hechas salen en tablero.md.
+tablero_hechas = 10
+# Cómo se lanza `aios rotar`: "systemd-run" (unidad propia) o "directo" (proceso hijo).
+lanzador_rotacion = "systemd-run"
+# Ejecutable de systemd-run, usado con lanzador_rotacion = "systemd-run".
+systemd_run = "/usr/bin/systemd-run"
+# GitHub CLI (`gh`) para reflejar las tareas como issues. Sin valor: el primero que exista entre /usr/bin/gh y /usr/local/bin/gh.
+# gh_cli = "/usr/bin/gh"
+# Si es true, `aios tarea` sincroniza cada tarea con GitHub (solo en proyectos con `github`).
+sincronizar_github = true
+# Segundos máximos por llamada a `gh`.
+timeout_github_seg = 30
+
+# Ejemplo de proyecto (comentado). `aios alta` añade bloques así al final del archivo.
+# [[proyecto]]
+# nombre = "mi-proyecto"
+# rutas = ["/ruta/al/proyecto"]
+# boveda = "{{BOVEDA}}/mi-proyecto"
+# rol = "mano-derecha"
+# github = "propietario/repo"          # opcional: tareas como issues
+# github_cuenta = "cuenta-de-gh"       # opcional: cuenta de `gh` para ese repo
+# github_project = 1                   # opcional: número del GitHub Project (requiere github)

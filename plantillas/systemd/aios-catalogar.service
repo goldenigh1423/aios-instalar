@@ -1,0 +1,6 @@
+[Unit]
+Description=AIOS: catalogar el registro de conversación de todos los proyectos
+
+[Service]
+Type=oneshot
+ExecStart={{AIOS}} catalogar --todos
