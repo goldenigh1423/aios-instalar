@@ -61,7 +61,7 @@ Recuerda: Tailscale tiene que estar **encendido** en el celular cada vez que qui
 2. Instálalo y ábrelo.
 3. En Orca, abre **Settings** (Ajustes) y entra en **Remote Orca Servers**.
 4. Haz clic en **Add server**.
-5. En **Access link**, pega el enlace que te dio Claude en el VPS. Empieza por `orca://pair?…`.
+5. En **Access link**, pega el enlace que generaste tú en otra terminal de tu VPS, con `orca-ide pair --address <IP>` (paso 5 de `INSTALAR.md`). Empieza por `orca://pair?…`. No lo pegues en el chat de Claude.
 6. Si quieres, escribe un nombre fácil de reconocer, por ejemplo `VPS`.
 7. Haz clic en **Add server**.
 
@@ -75,22 +75,22 @@ Cómo saber que funcionó:
 
 1. Descarga **Orca** desde la App Store (iPhone) o desde Google Play (Android). Si en tu Android no tienes Google Play, en `https://orca.dev/download/android` hay un APK.
 2. Ábrela. En la pantalla principal verás dos botones: **Scan code** (escanear código) y **Paste code** (pegar código). La app puede mostrarlos en tu idioma.
-3. Pide a Claude en el VPS el enlace para el móvil. Te dará un código QR y un enlace `orca://pair?…`.
+3. Genera el enlace para el móvil en otra terminal de tu VPS, fuera de Claude, con `orca-ide pair --mobile --address <IP>`. Te dará un código QR y un enlace `orca://pair?…`.
 4. Empareja de una de estas dos formas:
    - Toca **Scan code** y escanea el QR. Si el QR sale en tu PC, escanéalo con el celular.
    - Copia el enlace y toca **Paste code** para pegarlo.
 5. Espera unos segundos. Cuando termine, Orca muestra tu VPS.
 
-Si el código ya no funciona, pide otro a Claude (ver la sección 5).
+Si el código ya no funciona, genera otro en tu terminal del VPS (ver la sección 5).
 
 ## 5. Si algo falla
 
 | Síntoma | Qué hacer |
 |---|---|
 | El enlace no conecta | 1. Mira que Tailscale esté **encendido** en el PC y en el celular. 2. Comprueba que los dos usan **la misma cuenta**. 3. Pide a Claude en el VPS que revise `systemctl --user is-active orca-serve`. Debe decir `active`. |
-| El enlace ya no vale, o lo perdiste | Pide a Claude en el VPS uno nuevo. Para el PC: `orca-ide pair --address <IP>`. Para el celular: `orca-ide pair --mobile --address <IP>`. `<IP>` es la dirección `100.x.y.z` de tu VPS. |
-| Crees que alguien vio un enlace | Pide a Claude que lo cambie con `--rotate`, por ejemplo `orca-ide pair --address <IP> --rotate`. Después, revisa los dispositivos (fila siguiente). |
-| Quieres quitar un dispositivo | Pide a Claude en el VPS que ejecute `orca-ide pair devices`, que muestra cada dispositivo con su ID. Después pide `orca-ide pair revoke <id>` con el ID del dispositivo que quieras quitar. |
+| El enlace ya no vale, o lo perdiste | Genera uno nuevo en otra terminal de tu VPS, fuera de Claude. Para el PC: `orca-ide pair --address <IP>`. Para el celular: `orca-ide pair --mobile --address <IP>`. `<IP>` es la dirección `100.x.y.z` de tu VPS. |
+| Crees que alguien vio un enlace | Genera uno nuevo en tu terminal del VPS con `--rotate`, por ejemplo `orca-ide pair --address <IP> --rotate`. Después, revisa los dispositivos (fila siguiente). |
+| Quieres quitar un dispositivo | En tu terminal del VPS, ejecuta `orca-ide pair devices`, que muestra cada dispositivo con su ID. Después ejecuta `orca-ide pair revoke <id>` con el ID del dispositivo que quieras quitar. |
 | El celular no conecta fuera de casa | Casi siempre es Tailscale, no Orca. Enciende la VPN de Tailscale en el celular, también con datos móviles. |
 | En Orca del PC sale **Disconnected** | Haz clic en **Connect**. Si sigue igual, revisa la primera fila. |
 
@@ -99,5 +99,5 @@ Si el código ya no funciona, pide otro a Claude (ver la sección 5).
 - **El enlace de emparejamiento es una llave.** Quien lo tenga entra en tu Orca. No lo compartas por chat, no lo guardes en notas y no lo fotografíes.
 - **Nunca uses `--relay`.** Esta guía no lo necesita. Si alguien o algo te lo propone, di que no.
 - **No abras puertos del VPS a Internet.** Orca solo escucha en la IP de Tailscale. Si algo te pide abrir un puerto, para y pregunta.
-- **Si pierdes un PC o un celular,** pide a Claude que quite ese dispositivo (sección 5).
+- **Si pierdes un PC o un celular,** quita ese dispositivo con `orca-ide pair revoke <id>` desde tu terminal del VPS (sección 5).
 - **Revisa los dispositivos de vez en cuando** y quita los que ya no uses.
