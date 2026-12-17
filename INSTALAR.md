@@ -130,7 +130,7 @@ Muestra cada enlace (o QR) **una sola vez** en el chat y avisa de que es una **l
 en Orca. No la compartas por chat ni la pegues en ningún sitio. Para Orca PC, el enlace se abre en Orca → Ajustes →
 Remote Orca Servers → Add Server. Para el móvil, se escanea el QR desde Orca.
 
-Apunta al compañero la guía paso a paso para PC y celular: https://github.com/goldenigh1423/aios-instalar/blob/main/docs/pc-y-celular.md
+Antes de que pegue ningún enlace, dile al compañero que siga la guía https://github.com/goldenigh1423/aios-instalar/blob/main/docs/pc-y-celular.md y que empiece por las secciones 1 y 2 (Tailscale en el PC y en el celular). Después, que siga las secciones 3 y 4 (Orca en el PC y en el celular).
 
 Comprobación: el compañero confirma que ve el servidor en Orca PC o en el móvil. Si no, para y revisa con él la IP y el estado de `orca-serve`.
 

@@ -24,5 +24,7 @@ Instala AIOS siguiendo https://github.com/goldenigh1423/aios-instalar/blob/main/
 Claude leerá las instrucciones, te dirá qué va a instalar y te pedirá OK antes de tocar nada. Los pasos
 con datos tuyos (tu cuenta de Tailscale, tu conexión con Orca) los haces tú en tu navegador o en tu PC.
 
+Después: conecta tu PC y tu celular → `docs/pc-y-celular.md`.
+
 El código del motor no se publica aquí: este repo solo contiene las instrucciones, el instalador de
 apoyo y las plantillas. El binario `aios` se descarga del último Release.
